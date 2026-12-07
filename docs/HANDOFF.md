@@ -1,5 +1,54 @@
 # MyUbbe AllDesk — handoff
 
+## Quedas Mac → Windows: relay obrigatório — 07/12/2026 — lote 1.5.8 (servidor)
+
+Relato do titular: sessões do MacBook para o Windows 11 caindo várias vezes no
+dia; ping do Mac sem falhas. Autorizou resolver no AllDesk por completo.
+
+Diagnóstico (logs do serviço Windows + VPS, somente leitura):
+
+- Windows → VPS: 60 pings, 0% de perda, 18 ms; TCP 21115/21116/21117 abertas.
+- hbbs/hbbr 1.1.16 no ar desde 19/11, sem reinício nem OOM; carga baixa; sem
+  firewall/limitador na 21116.
+- Em ~4,7 h (06/12 20:54 → 07/12 01:40) ~19 sessões encerradas, a cada
+  5–15 min: maioria `os error 10054` (reset pelo lado remoto), além de
+  `deadline has elapsed`, `Timeout` e `Reset by the peer`. Nenhum erro do lado
+  Windows antes das quedas.
+- Quase todas eram conexões diretas (hole punch) com o IP público do Mac;
+  só uma passou pelo relay no período. O caminho direto entre as duas redes é
+  o que cai.
+- O titular também viu `Failed to connect to 195.182.200.177:21116: Por favor
+  tente mais tarde` no Mac: falha de TCP do Mac até o VPS no momento. O
+  sufixo vem de `src/client.rs` (`Please try later`).
+
+Correção: `deploy/vps/compose.yaml` liga `ALWAYS_USE_RELAY=Y` no hbbs. Toda
+sessão passa pelo hbbr do VPS; nenhum cliente precisa ser reinstalado.
+Confirmado em contêiner local descartável com a mesma imagem (digest fixado)
+que o hbbs 1.1.16 imprime `ALWAYS_USE_RELAY=Y` na inicialização. Reversão:
+remover o bloco `environment` e publicar novo lote.
+
+Versão **1.5.8**, Flutter **1.5.8+76**, manifestos, lockfiles, workflow e
+metadados de pacote sincronizados. O lote é só de servidor: não há tag
+`myubbe-v1.5.8` nem instaladores novos; o cliente publicado continua 1.5.7,
+como indicado no README.
+
+Pendente nesta máquina Windows: a cópia do AllDesk 1.5.7 que o instalador
+extraiu em `%LOCALAPPDATA%\myubbealldesk` (aberta em 04/12 sem instalar)
+continua rodando. O serviço rejeita seu IPC por caminho de executável
+diferente cerca de 2 vezes por segundo (~11 mil avisos/h). Não causa as
+quedas; encerrar o processo e remover a pasta depende de confirmação do titular.
+
+Limites conhecidos, fora deste lote:
+
+- API 21114 não existe neste servidor OSS; o cliente deriva
+  `http://195.182.200.177:21114` e registra falhas de audit/sysinfo/heartbeat.
+  É só ruído de log. Desligar exigiria `register-device=N`, que também altera
+  o registro no hbbs e pede release de cliente; não feito.
+- Teclado Mac → Windows: "?" não saía na sessão. Orientado usar o modo
+  Teclado → Tradução na barra da sessão (ou Ctrl+Alt+W no ABNT2).
+- Se a rede do Mac perder TCP até o VPS, o relay não resolve: o erro de
+  conexão com a 21116 continuaria aparecendo no Mac.
+
 ## Ícone verde — 25/11/2026 — lote 1.5.7
 
 Pedido do titular: mudar a cor da logo do aplicativo para diferenciar o
