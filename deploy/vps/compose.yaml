@@ -18,7 +18,7 @@ x-server: &server
       max-file: '3'
   labels:
     com.myubbe.product: MyUbbeAllDesk
-    com.myubbe.version: '1.5.5'
+    com.myubbe.version: '1.5.8'
 
 services:
   hbbr:
@@ -29,6 +29,10 @@ services:
   hbbs:
     <<: *server
     command: [hbbs, -r, '195.182.200.177:21117', -k, _]
+    # Direct Mac-Windows sessions were reset every 5-15 min (os error 10054) while the
+    # relay path stayed stable; every session now goes through hbbr.
+    environment:
+      ALWAYS_USE_RELAY: 'Y'
     ports:
       - '21115:21115/tcp'
       - '21116:21116/tcp'

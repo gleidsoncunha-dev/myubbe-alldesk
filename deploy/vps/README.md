@@ -1,8 +1,14 @@
 # MyUbbe AllDesk no VPS
 
-Versão do lote: **1.5.5**. Destino: `195.182.200.177`, o VPS do CRM.
+Versão do lote: **1.5.8**. Destino: `195.182.200.177`, o VPS do CRM.
 O serviço usa RustDesk Server OSS **1.1.16**, fixado pelo digest em `compose.yaml`.
 O endereço IP evita depender de um novo registro DNS. Não existe painel Pro.
+
+Desde a 1.5.8 o hbbs roda com `ALWAYS_USE_RELAY=Y`: toda sessão passa pelo
+hbbr deste VPS, sem conexão direta entre os computadores. A conexão direta
+Mac → Windows caía a cada 5–15 minutos (`os error 10054`), enquanto o caminho
+pelo VPS permanecia estável. Para voltar à conexão direta, remover o bloco
+`environment` do hbbs e publicar um novo lote.
 
 Somente TCP 21115/21116/21117 e UDP 21116 são publicados. WebSocket
 21118/21119 e API 21114 não são publicados. O Compose usa rede e contêineres
@@ -25,7 +31,7 @@ Após validação, commit e push, com checkout limpo:
 pwsh -NoProfile -File deploy/vps/publicar.ps1
 ```
 
-O deploy usa `/opt/myubbe-alldesk/releases/1.5.5`, verifica a chave contra o
+O deploy usa `/opt/myubbe-alldesk/releases/<versão>`, verifica a chave contra o
 perfil dos clientes, preserva backup, sobe somente seu próprio Compose e testa
 as três portas TCP antes de apontar `current`. Repetir o mesmo commit é seguro;
 um commit diferente na mesma versão é recusado. A primeira chave desta
