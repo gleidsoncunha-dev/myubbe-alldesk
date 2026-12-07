@@ -38,6 +38,17 @@ continua rodando. O serviço rejeita seu IPC por caminho de executável
 diferente cerca de 2 vezes por segundo (~11 mil avisos/h). Não causa as
 quedas; encerrar o processo e remover a pasta depende de confirmação do titular.
 
+Publicação: PR #4 (check `server-config` aprovado; master sem checks
+obrigatórios; builds Linux/bridge ainda em andamento no merge, irrelevantes
+para um lote só de servidor) e merge `f66582179`. `publicar.ps1` às 01:59 BRT:
+backup, recriação de hbbs/hbbr, `PUBLICACAO_VERIFICADA MyUbbeAllDesk 1.5.8`.
+Conferido no VPS: `current` → `releases/1.5.8`, `COMMIT` = merge, env
+`ALWAYS_USE_RELAY=Y`, log `ALWAYS_USE_RELAY=Y`, mesma chave pública, 0
+reinícios. Sonda externa: TCP 21115/21116/21117 alcançáveis.
+A sessão direta aberta às 01:54 sobreviveu ao reinício (não depende do hbbs);
+a próxima conexão do Mac já sai pelo relay. Ainda não houve sessão nova pelo
+relay para confirmar estabilidade: homologação real fica com o titular.
+
 Limites conhecidos, fora deste lote:
 
 - API 21114 não existe neste servidor OSS; o cliente deriva
