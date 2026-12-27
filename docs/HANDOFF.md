@@ -1,5 +1,33 @@
 # MyUbbe AllDesk — handoff
 
+## Voz recebida em microfone virtual — 27/12/2026 — lote 1.5.9 (cliente)
+
+Pedido do titular: falar no MacBook e um sistema do Windows 11 controlado
+receber o comando de voz. A chamada de voz herdada já reproduz a voz nas caixas
+de som; ela continua assim por padrão, e o microfone virtual entra como opção.
+
+No Windows controlado, Configurações → Geral ganhou **Saída da voz recebida em
+chamadas** (`voice-call-output`). Vazio usa a saída padrão do sistema. Trocar a
+opção durante a chamada vale no próximo quadro de voz. O AllDesk não instala o
+driver: [uso com cabo virtual](MICROFONE_VIRTUAL.md).
+
+Superfície alterada: `src/client/voice_call_output.rs` (novo); ganchos em
+`client.rs` (escolha do dispositivo) e `connection.rs` (thread da voz recebida,
+só Windows); consulta `voice-call-output-devices` em `flutter_ffi.rs`; cartão nas
+configurações; três chaves de tradução. O som remoto ouvido por quem controla e
+as demais plataformas seguem o caminho anterior.
+
+Limites conhecidos:
+
+- Uma saída por vez: caixas de som ou cabo virtual.
+- Se o dispositivo escolhido sumir, a voz sai na saída padrão, com aviso no log.
+- A chamada ainda precisa ser aceita no Windows.
+- Se o cabo virtual for o microfone padrão do Windows, quem fala ouve a própria
+  voz; o guia mostra como evitar.
+
+Versão **1.5.9**, Flutter **1.5.9+77**. Servidor permanece na 1.5.8. Rust e
+Flutter não estão instalados nesta máquina: compilação e testes ficam no CI.
+
 ## Quedas Mac → Windows: relay obrigatório — 07/12/2026 — lote 1.5.8 (servidor)
 
 Relato do titular: sessões do MacBook para o Windows 11 caindo várias vezes no

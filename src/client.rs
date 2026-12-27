@@ -106,6 +106,8 @@ pub mod file_trait;
 pub mod helper;
 pub mod io_loop;
 pub mod screenshot;
+#[cfg(target_os = "windows")]
+pub mod voice_call_output;
 
 pub const MILLI1: Duration = Duration::from_millis(1);
 pub const SEC30: Duration = Duration::from_secs(30);
@@ -2380,6 +2382,8 @@ impl AudioHandler {
         let device = AUDIO_HOST
             .default_output_device()
             .with_context(|| "Failed to get default output device")?;
+        #[cfg(target_os = "windows")]
+        let device = voice_call_output::selected_device().unwrap_or(device);
         log::info!(
             "Using default output device: \"{}\"",
             device.name().unwrap_or("".to_owned())
