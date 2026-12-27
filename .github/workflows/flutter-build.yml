@@ -59,7 +59,7 @@ env:
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_CMAKE_VERSION: "4.3.0"
   ARMV7_VCPKG_COMMIT_ID: "6f29f12e82a8293156836ad81cc9bf5af41fe836" # 2025.01.13, got "/opt/artifacts/vcpkg/vcpkg: No such file or directory" with latest version
-  VERSION: "1.5.9"
+  VERSION: "1.5.10"
   NDK_VERSION: "r28c"
   #signing keys env variable checks
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
@@ -215,6 +215,20 @@ jobs:
         uses: KyleMayes/install-llvm-action@ebc0426251bc40c7cd31162802432c68818ab8f0 # v2.0.9
         with:
           version: ${{ env.LLVM_VERSION }}
+
+      - name: Provide unzip for the Flutter setup
+        # Git for Windows 2.56 on the runner images dropped unzip, which the pinned flutter-action
+        # calls as `unzip -q -o <archive> -d <dir>`. Windows' own tar.exe reads zip archives.
+        shell: bash
+        run: |
+          if ! command -v unzip; then
+            shim="$RUNNER_TEMP/unzip-shim"
+            mkdir -p "$shim"
+            printf '%s\n' '#!/bin/bash' 'set -e' 'mkdir -p "$5"' \
+              '"$(cygpath --sysdir)/tar.exe" -xf "$3" -C "$5"' > "$shim/unzip"
+            chmod +x "$shim/unzip"
+            cygpath -w "$shim" >> "$GITHUB_PATH"
+          fi
 
       - name: Install flutter
         id: flutter

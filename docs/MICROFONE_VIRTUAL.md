@@ -2,7 +2,7 @@
 
 Por padrão, a voz da chamada sai nas caixas de som do Windows controlado. Com um
 cabo de áudio virtual, ela pode entrar como microfone em qualquer programa.
-Disponível a partir da versão 1.5.9 do AllDesk **no Windows**.
+Disponível a partir da versão 1.5.10 do AllDesk **no Windows**.
 
 ## Preparar o Windows (uma vez)
 
