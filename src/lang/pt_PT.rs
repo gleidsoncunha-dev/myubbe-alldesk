@@ -826,5 +826,8 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("install-directory-not-empty-tip", "A pasta selecionada não está vazia. A instalação pode eliminar dados existentes. Considere escolher outra pasta."),
         ("Request approval", "Solicitar aprovação"),
         ("Forever", "Para sempre"),
+        ("Voice call output device", "Saída da voz recebida em chamadas"),
+        ("System default", "Predefinição do sistema"),
+        ("voice_call_output_tip", "Escolha onde é reproduzida a voz de quem acede a este computador. Para a usar como microfone noutros programas, selecione um cabo de áudio virtual (por exemplo, CABLE Input)."),
     ].iter().cloned().collect();
 }

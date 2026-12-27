@@ -2800,6 +2800,12 @@ pub fn main_get_common(key: String) -> String {
         };
         #[cfg(not(target_os = "linux"))]
         return String::new();
+    } else if key == "voice-call-output-devices" {
+        #[cfg(target_os = "windows")]
+        return serde_json::to_string(&crate::client::voice_call_output::output_names())
+            .unwrap_or_default();
+        #[cfg(not(target_os = "windows"))]
+        return "[]".to_owned();
     } else if key == "permanent-password-set" {
         return ui_interface::is_permanent_password_set().to_string();
     } else if key == "local-permanent-password-set" {

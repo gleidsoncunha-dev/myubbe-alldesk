@@ -420,6 +420,7 @@ class _GeneralState extends State<_General> {
         _Card(title: 'Language', children: [language()]),
         if (!isWeb) hwcodec(),
         if (!isWeb) audio(context),
+        if (isWindows) voiceCallOutput(),
         if (!isWeb) record(context),
         if (!isWeb) WaylandCard(),
         other(),
@@ -793,6 +794,40 @@ class _GeneralState extends State<_General> {
     }
 
     return AudioInput(builder: builder, isCm: false, isVoiceCall: false);
+  }
+
+  Widget voiceCallOutput() {
+    if (bind.isOutgoingOnly()) {
+      return const Offstage();
+    }
+    return futureBuilder(future: () async {
+      final List<dynamic> devices = jsonDecode(
+          await bind.mainGetCommon(key: 'voice-call-output-devices'));
+      final current = await bind.mainGetOption(key: kOptionVoiceCallOutput);
+      return {'devices': devices.cast<String>(), 'current': current};
+    }(), hasData: (data) {
+      final current = data['current'] as String;
+      // An unplugged device stays listed, it is still the configured one.
+      final keys = <String>{
+        '',
+        ...data['devices'] as List<String>,
+        current,
+      }.toList();
+      return _Card(title: 'Voice call output device', children: [
+        ComboBox(
+          keys: keys,
+          values: keys
+              .map((k) => k.isEmpty ? translate('System default') : k)
+              .toList(),
+          initialKey: current,
+          onChanged: (key) async {
+            await bind.mainSetOption(key: kOptionVoiceCallOutput, value: key);
+          },
+        ).marginOnly(left: _kContentHMargin),
+        Text(translate('voice_call_output_tip'))
+            .marginOnly(left: _kContentHMargin, top: 8),
+      ]);
+    });
   }
 
   Widget record(BuildContext context) {

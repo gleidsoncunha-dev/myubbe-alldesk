@@ -17,9 +17,7 @@ use crate::platform::WallPaperRemover;
 #[cfg(windows)]
 use crate::portable_service::client as portable_client;
 use crate::{
-    client::{
-        new_voice_call_request, new_voice_call_response, start_audio_thread, MediaData, MediaSender,
-    },
+    client::{new_voice_call_request, new_voice_call_response, MediaData, MediaSender},
     display_service, ipc, privacy_mode, video_service, VERSION,
 };
 #[cfg(any(target_os = "android", target_os = "ios"))]
@@ -3986,7 +3984,12 @@ impl Connection {
                         if !self.disable_audio {
                             // Drop the audio sender previously.
                             drop(std::mem::replace(&mut self.audio_sender, None));
-                            self.audio_sender = Some(start_audio_thread());
+                            #[cfg(target_os = "windows")]
+                            let audio_sender =
+                                crate::client::voice_call_output::start_voice_call_audio_thread();
+                            #[cfg(not(target_os = "windows"))]
+                            let audio_sender = crate::client::start_audio_thread();
+                            self.audio_sender = Some(audio_sender);
                             self.audio_sender
                                 .as_ref()
                                 .map(|a| allow_err!(a.send(MediaData::AudioFormat(format))));

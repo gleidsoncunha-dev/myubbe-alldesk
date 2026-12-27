@@ -1,5 +1,58 @@
 # MyUbbe AllDesk — handoff
 
+## Voz recebida em microfone virtual — 27/12/2026 — lote 1.5.11 (cliente)
+
+Pedido do titular: falar no MacBook e um sistema do Windows 11 controlado
+receber o comando de voz. A chamada de voz herdada já reproduz a voz nas caixas
+de som; ela continua assim por padrão, e o microfone virtual entra como opção.
+
+No Windows controlado, Configurações → Geral ganhou **Saída da voz recebida em
+chamadas** (`voice-call-output`). Vazio usa a saída padrão do sistema. Trocar a
+opção durante a chamada vale no próximo quadro de voz. O AllDesk não instala o
+driver: [uso com cabo virtual](MICROFONE_VIRTUAL.md).
+
+Superfície alterada: `src/client/voice_call_output.rs` (novo); ganchos em
+`client.rs` (escolha do dispositivo) e `connection.rs` (thread da voz recebida,
+só Windows); consulta `voice-call-output-devices` em `flutter_ffi.rs`; cartão nas
+configurações; três chaves de tradução. O som remoto ouvido por quem controla e
+as demais plataformas seguem o caminho anterior.
+
+Limites conhecidos:
+
+- Uma saída por vez: caixas de som ou cabo virtual.
+- Se o dispositivo escolhido sumir, a voz sai na saída padrão, com aviso no log.
+- A chamada ainda precisa ser aceita no Windows.
+- Se o cabo virtual for o microfone padrão do Windows, quem fala ouve a própria
+  voz; o guia mostra como evitar.
+
+Versão **1.5.11**, Flutter **1.5.11+79**. Servidor permanece na 1.5.8. Rust e
+Flutter não estão instalados nesta máquina. O titular dispensou os testes do
+GitHub neste lote: a CI da PR 5 foi cancelada, sem resultado, e os dois testes
+novos não foram executados. A única conferência automática é a compilação dos
+instaladores, disparada pela tag. Falta o teste com áudio real.
+
+A tag `myubbe-v1.5.9` não gerou instaladores: os dois builds Windows pararam ao
+instalar o Flutter, antes de compilar, porque as imagens do GitHub com Git
+2.56.1.windows.2 deixaram de trazer `unzip`. A execução 52135167844 foi cancelada
+e a release 1.5.9 ficou só como rascunho. O workflow agora fornece um `unzip`
+sobre o `tar.exe` do Windows, testado localmente com os comandos da ação fixada.
+
+A tag `myubbe-v1.5.10` (execução 52136435674) compilou Windows x64/ARM64 e Mac
+Apple Silicon. O Mac Intel ficou mais de 3 h 30 em `brew install llvm`, que não
+tem mais pacote pronto para Intel; a execução foi cancelada e a release ficou em
+rascunho com os outros cinco pacotes. Desde a 1.5.11, o Mac Intel usa a libclang
+das Command Line Tools. O código do aplicativo é o mesmo da 1.5.10.
+
+A tag `myubbe-v1.5.11` (execução 52163548488) publicou a
+[pré-release 1.5.11](https://github.com/gleidsoncunha-dev/myubbe-alldesk/releases/tag/myubbe-v1.5.11)
+em 27/12/2026, às 19:28 (BRT). As duas primeiras tentativas do Mac Apple Silicon
+foram descartadas pelo GitHub por falta de máquina `macos-26`, sem iniciar; a
+terceira passou, sem mudança no código. Conferido depois: seis pacotes, SBOM e
+dois arquivos de configuração, todos com HTTP 200 sem login.
+
+Pendente com o titular: instalar no Windows, escolher CABLE Input no AllDesk e
+CABLE Output no sistema que recebe o comando, e testar a voz do Mac.
+
 ## Quedas Mac → Windows: relay obrigatório — 07/12/2026 — lote 1.5.8 (servidor)
 
 Relato do titular: sessões do MacBook para o Windows 11 caindo várias vezes no
