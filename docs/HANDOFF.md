@@ -26,7 +26,10 @@ Limites conhecidos:
   voz; o guia mostra como evitar.
 
 Versão **1.5.9**, Flutter **1.5.9+77**. Servidor permanece na 1.5.8. Rust e
-Flutter não estão instalados nesta máquina: compilação e testes ficam no CI.
+Flutter não estão instalados nesta máquina. O titular dispensou os testes do
+GitHub neste lote: a CI da PR 5 foi cancelada, sem resultado, e os dois testes
+novos não foram executados. A única conferência automática é a compilação dos
+instaladores, disparada pela tag. Falta o teste com áudio real.
 
 ## Quedas Mac → Windows: relay obrigatório — 07/12/2026 — lote 1.5.8 (servidor)
 
