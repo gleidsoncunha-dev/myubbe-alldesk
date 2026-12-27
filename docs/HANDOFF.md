@@ -43,6 +43,16 @@ tem mais pacote pronto para Intel; a execução foi cancelada e a release ficou 
 rascunho com os outros cinco pacotes. Desde a 1.5.11, o Mac Intel usa a libclang
 das Command Line Tools. O código do aplicativo é o mesmo da 1.5.10.
 
+A tag `myubbe-v1.5.11` (execução 52163548488) publicou a
+[pré-release 1.5.11](https://github.com/gleidsoncunha-dev/myubbe-alldesk/releases/tag/myubbe-v1.5.11)
+em 27/12/2026, às 19:28 (BRT). As duas primeiras tentativas do Mac Apple Silicon
+foram descartadas pelo GitHub por falta de máquina `macos-26`, sem iniciar; a
+terceira passou, sem mudança no código. Conferido depois: seis pacotes, SBOM e
+dois arquivos de configuração, todos com HTTP 200 sem login.
+
+Pendente com o titular: instalar no Windows, escolher CABLE Input no AllDesk e
+CABLE Output no sistema que recebe o comando, e testar a voz do Mac.
+
 ## Quedas Mac → Windows: relay obrigatório — 07/12/2026 — lote 1.5.8 (servidor)
 
 Relato do titular: sessões do MacBook para o Windows 11 caindo várias vezes no
