@@ -1,6 +1,6 @@
 # MyUbbe AllDesk — handoff
 
-## Voz recebida em microfone virtual — 27/12/2026 — lote 1.5.10 (cliente)
+## Voz recebida em microfone virtual — 27/12/2026 — lote 1.5.11 (cliente)
 
 Pedido do titular: falar no MacBook e um sistema do Windows 11 controlado
 receber o comando de voz. A chamada de voz herdada já reproduz a voz nas caixas
@@ -25,7 +25,7 @@ Limites conhecidos:
 - Se o cabo virtual for o microfone padrão do Windows, quem fala ouve a própria
   voz; o guia mostra como evitar.
 
-Versão **1.5.10**, Flutter **1.5.10+78**. Servidor permanece na 1.5.8. Rust e
+Versão **1.5.11**, Flutter **1.5.11+79**. Servidor permanece na 1.5.8. Rust e
 Flutter não estão instalados nesta máquina. O titular dispensou os testes do
 GitHub neste lote: a CI da PR 5 foi cancelada, sem resultado, e os dois testes
 novos não foram executados. A única conferência automática é a compilação dos
@@ -36,6 +36,12 @@ instalar o Flutter, antes de compilar, porque as imagens do GitHub com Git
 2.56.1.windows.2 deixaram de trazer `unzip`. A execução 52135167844 foi cancelada
 e a release 1.5.9 ficou só como rascunho. O workflow agora fornece um `unzip`
 sobre o `tar.exe` do Windows, testado localmente com os comandos da ação fixada.
+
+A tag `myubbe-v1.5.10` (execução 52136435674) compilou Windows x64/ARM64 e Mac
+Apple Silicon. O Mac Intel ficou mais de 3 h 30 em `brew install llvm`, que não
+tem mais pacote pronto para Intel; a execução foi cancelada e a release ficou em
+rascunho com os outros cinco pacotes. Desde a 1.5.11, o Mac Intel usa a libclang
+das Command Line Tools. O código do aplicativo é o mesmo da 1.5.10.
 
 ## Quedas Mac → Windows: relay obrigatório — 07/12/2026 — lote 1.5.8 (servidor)
 

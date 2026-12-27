@@ -59,7 +59,7 @@ env:
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_CMAKE_VERSION: "4.3.0"
   ARMV7_VCPKG_COMMIT_ID: "6f29f12e82a8293156836ad81cc9bf5af41fe836" # 2025.01.13, got "/opt/artifacts/vcpkg/vcpkg: No such file or directory" with latest version
-  VERSION: "1.5.10"
+  VERSION: "1.5.11"
   NDK_VERSION: "r28c"
   #signing keys env variable checks
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
@@ -1018,7 +1018,14 @@ jobs:
 
       - name: Install build runtime
         run: |
-          brew install llvm create-dmg
+          brew install create-dmg
+          # Homebrew has no Intel macOS bottle for llvm and would compile it for hours. bindgen
+          # finds the libclang of the Command Line Tools there.
+          if [ "${{ matrix.job.arch }}" = "aarch64" ]; then
+              brew install llvm
+          else
+              ls /Library/Developer/CommandLineTools/usr/lib/libclang.dylib
+          fi
           # pkg-config is handled in a separate step, because it may be already installed by `macos-latest`(14.7.1) runner
           if command -v pkg-config &>/dev/null; then
               echo "pkg-config is already installed"
